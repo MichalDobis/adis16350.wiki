@@ -1,5 +1,3 @@
-# ROS API
-
 Package contains: reading IMU data from USB, calculating acceleration, angular velocity and orientation (using complementary filter), publishing sensor_msgs/Imu message on topic, services for settings registers Adis16350, diagnostics, URDF model and visualization.
 
 # Launch
@@ -45,7 +43,7 @@ All parameters you can find in [adis_parameters.yaml](https://github.com/MichalD
 
 ## adis16350_broadcaster
 
-Optional node for visualization and debug. Node publish rotation via tf, then RVIZ can display rotation on URDF model.
+Optional node for visualization and debug. Node publish rotation via tf, then RVIZ can display rotation of URDF model.
 
 ### Subscribed topics
 */imu/data ([sensor_msgs/Imu](http://docs.ros.org/api/sensor_msgs/html/msg/Imu.html))* - data from IMU.
