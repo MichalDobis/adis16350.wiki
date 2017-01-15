@@ -21,3 +21,4 @@ change data in register SMPL_PRD (change sample rate).</td>
     <td>Reading meassured IMU data. Arduino returns 12 bytes. First 6 bytes are data from gyroscope and second 6 bytes are data from accelerometer. Even bytes are high byte and odd bytes are low bytes. <br><br> Conversion example:<br> imu->angular_velocity.x = SCALE_GYRO * TWOCOMP14((((read_data[0] << 8) | read_data[1]) & 0x3FFF));</td> 
   </tr>
 </table>
+<br><br>next page: [Requirements and install package](https://github.com/MichalDobis/adis16350/wiki/Requirements-and-install-package)
