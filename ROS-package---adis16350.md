@@ -1,4 +1,4 @@
-# ROS package info
+# ROS API
 
 Package contains: reading IMU data from USB, calculating acceleration, angular velocity and orientation (using complementary filter), publishing sensor_msgs/Imu message on topic, services for settings registers Adis16350, diagnostics, URDF model and visualization.
 
@@ -18,11 +18,24 @@ Without visualization. For implentation on robotics system should be include thi
 ROS driver node for communication with Arduino. Source code: [adis16350_node.cpp](https://github.com/MichalDobis/adis16350/blob/master/src/adis16350_node.cpp)
 
 ### Published topics
-/imu/data ([sensor_msgs/Imu](http://docs.ros.org/api/sensor_msgs/html/msg/Imu.html)) - publishing meassured and filtered IMU data - linear acceleration, angular velocity and orientation
+*/imu/data ([sensor_msgs/Imu](http://docs.ros.org/api/sensor_msgs/html/msg/Imu.html))* - publishing meassured and filtered IMU data - linear acceleration, angular velocity and orientation
 ### Services
+
+*/adis16350/read ([adis16350/Read](https://github.com/MichalDobis/adis16350/blob/master/srv/Read.srv))* - reading data from register. Example: *rosservice call /adis16350/read 0x36*
+<br> See: [USART communication protocol](https://github.com/MichalDobis/adis16350/wiki/Arduino-source-code).<br>
+
+*/adis16350/write ([adis16350/Write](https://github.com/MichalDobis/adis16350/blob/master/srv/Write.srv))* - writing data to register. Example: *rosservice call /adis16350/write 0x36 0x0001*
+<br> See: [USART communication protocol](https://github.com/MichalDobis/adis16350/wiki/Arduino-source-code) <br>
+
+*/adis16350/calibrate ([std_srvs/Trigger](http://docs.ros.org/kinetic/api/std_srvs/html/srv/Trigger.html))* - start the short calibration of bias - X,Y,Z axes. <br>
+
+*/adis16350/calibrate ([std_srvs/Trigger](http://docs.ros.org/kinetic/api/std_srvs/html/srv/Trigger.html))* - start longer calibration of bias (cca 30 seconds). You shouldn't move with Adis. When calibration is in process Adis can't publish data.
+
+*/adis16350/z_gyro_calibration ([std_srvs/Trigger](http://docs.ros.org/kinetic/api/std_srvs/html/srv/Trigger.html))* - start manual calibration of bias (cca 30 seconds) only Z axe. This calibration is most precise. Node computes bias and then is writing on Z_GYRO_OFF register. You shouldn't move with Adis. When calibration is in process Adis can't publish data.
 
 ### Parameters
 
+All parameters you can find in [adis_parameters.yaml](https://github.com/MichalDobis/adis16350/blob/master/config/adis_parameters.yaml).
 ### Diagnostics
 
 ## adis16350_broadcaster
@@ -30,9 +43,10 @@ ROS driver node for communication with Arduino. Source code: [adis16350_node.cpp
 Optional node for visualization and debug. Node publish rotation via tf, then RVIZ can display rotation on URDF model.
 
 ### Subscribed topics
-/imu/data ([sensor_msgs/Imu](http://docs.ros.org/api/sensor_msgs/html/msg/Imu.html)) - data from IMU
+*/imu/data ([sensor_msgs/Imu](http://docs.ros.org/api/sensor_msgs/html/msg/Imu.html))* - data from IMU
 ### Published topics
 
-### Services
+*/tf ([tf/tfMessage](http://docs.ros.org/jade/api/tf/html/msg/tfMessage.html))* - node is broadcasting tf. Default transformation is base_link -> board
+
 
 
