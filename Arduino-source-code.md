@@ -22,4 +22,4 @@ change data in register SMPL_PRD (change sample rate).</td>
   </tr>
 </table>
 <br>Address of registers you can find in [datasheet](https://github.com/MichalDobis/adis16350/blob/master/ADIS16350_16355.pdf)
-<br><br>next page: [Requirements and install package](https://github.com/MichalDobis/adis16350/wiki/Requirements-and-install-package)
+<br><br>Next page: [Requirements and install package](https://github.com/MichalDobis/adis16350/wiki/Requirements-and-install-package)
