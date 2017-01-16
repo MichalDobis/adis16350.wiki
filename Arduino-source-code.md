@@ -51,7 +51,7 @@ USART is used for communication with PC
 * Baudrate: 115200
 * Stop bits: 1
 * Parity: None
-* Word = 8bit
+* Word: 8bit
 
 ##Communication protocol
 PC must send request to Arduino, then Arduino send response to PC.
