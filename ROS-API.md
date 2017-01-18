@@ -41,7 +41,7 @@ NOTES: Launch file used a namespace adis16350, then names of services and topics
 All parameters you can find in [adis_parameters.yaml](https://github.com/MichalDobis/adis16350/blob/master/config/adis_parameters.yaml).
 
 
-## adis16350_broadcaster
+## adis_broadcaster
 
 Optional node for visualization and debug. Node publish rotation via tf, then RVIZ can display rotation of URDF model.
 
